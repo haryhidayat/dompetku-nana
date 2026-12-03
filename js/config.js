@@ -8,5 +8,5 @@
  * data contoh disimpan di HP/browser saja, tidak ke Google Sheets.
  */
 window.DOMPETKU_CONFIG = {
-  GAS_URL: 'https://script.google.com/macros/s/XXXX/exec'
+  GAS_URL: 'https://script.google.com/macros/s/AKfycbyQM7vrcOs-MW7OOo_YKGO2JnYuMDJQsvapooOB3sl_ezt9UMdDDIWJ7BuLd1cRPpR2xA/exec'
 };
