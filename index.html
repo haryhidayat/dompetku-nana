@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="gelap">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dompetku</title>
+  <meta name="description" content="Dompetku — catatan keuangan pribadi">
+  <meta name="theme-color" content="#0B0B0D">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Dompetku">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    // Terapkan tema sebelum halaman tampil (tanpa kedip)
+    try {
+      var t = localStorage.getItem('dompetku_tema') || 'gelap';
+      document.documentElement.setAttribute('data-theme', t);
+      document.querySelector('meta[name=theme-color]').setAttribute('content', t === 'terang' ? '#F4F4F6' : '#0B0B0D');
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Banner mode demo / offline -->
+    <div id="topbar" class="topbar" hidden></div>
+
+    <main id="view">
+      <section id="page-home" class="page" data-page="home"></section>
+      <section id="page-riwayat" class="page" data-page="riwayat"></section>
+      <section id="page-laporan" class="page" data-page="laporan"></section>
+      <section id="page-profil" class="page" data-page="profil"></section>
+      <section id="page-sub" class="page" data-page="sub"></section>
+      <section id="page-onboarding" class="page" data-page="onboarding"></section>
+    </main>
+
+    <!-- Navigasi bawah -->
+    <nav id="nav" class="nav" hidden>
+      <button class="nav-item active" data-go="home" aria-label="Beranda">
+        <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+        <span>Beranda</span>
+      </button>
+      <button class="nav-item" data-go="riwayat" aria-label="Riwayat">
+        <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        <span>Riwayat</span>
+      </button>
+      <button class="nav-fab" id="fab" aria-label="Tambah transaksi">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+      <button class="nav-item" data-go="laporan" aria-label="Laporan">
+        <svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>
+        <span>Laporan</span>
+      </button>
+      <button class="nav-item" data-go="profil" aria-label="Profil">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+        <span>Profil</span>
+      </button>
+    </nav>
+
+    <!-- Lembar bawah (bottom sheet) -->
+    <div id="overlay" class="overlay"></div>
+    <div id="sheet" class="sheet" role="dialog" aria-modal="true">
+      <div class="sheet-handle" id="sheetHandle"><span></span></div>
+      <div class="sheet-body" id="sheetBody"></div>
+    </div>
+
+    <!-- Layar PIN -->
+    <div id="lock" class="lock" hidden></div>
+
+    <!-- Notifikasi singkat -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Pemilih berkas tersembunyi -->
+    <input type="file" id="fileInput" accept="image/*" hidden>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
